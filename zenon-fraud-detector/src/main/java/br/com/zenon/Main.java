@@ -40,13 +40,21 @@ public class Main {
         System.out.println("Transação 1: " + transacao1);
         System.out.println("Transação 2: " + transacao2);
 
-        System.out.println("____________________Leitura de Transações____________________");
+        System.out.println("____________________Leitura de Transações Certas____________________");
 
         File path = new File("C:\\Users\\Micro\\OneDrive\\Documentos\\Cursos\\programacao\\Java\\unipds\\modulo1-projeto-zenon-bank\\data\\PS_20174392719_1491204439457_log.csv");
 
         List<Transaction> transactions = TransactionIngestor.transactions(path, 10);
 
         System.out.println(transactions);
+
+        System.out.println("____________________Leitura de Transações Erradas____________________");
+
+        File path2 = new File("C:\\Users\\Micro\\OneDrive\\Documentos\\Cursos\\programacao\\Java\\unipds\\modulo1-projeto-zenon-bank\\data\\paysim_with_bad_data.csv");
+
+        List<Transaction> transactions2 = TransactionIngestor.transactions(path2, 20);
+
+        System.out.println(transactions2);
 
     }
 }
