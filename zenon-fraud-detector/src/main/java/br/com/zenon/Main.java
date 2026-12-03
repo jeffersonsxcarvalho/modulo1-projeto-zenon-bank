@@ -1,17 +1,41 @@
 package br.com.zenon;
 
+import java.math.BigDecimal;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Transaction transacao1 = new Transaction(
+                1,
+                Type.PAYMENT,
+                BigDecimal.valueOf(9839.64),
+                "C1231006815",
+                BigDecimal.valueOf(170136.0),
+                BigDecimal.valueOf(160296.36),
+                "M1979787155",
+                BigDecimal.ZERO,
+                BigDecimal.ZERO,
+                0,
+                0
+        );
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        Transaction transacao2 = new Transaction(
+                743,
+                Type.CASH_OUT,
+                BigDecimal.valueOf(850002.52),
+                "C1280323807",
+                BigDecimal.valueOf(850002.52),
+                BigDecimal.ZERO,
+                "C873221189",
+                BigDecimal.valueOf(6510099.11),
+                BigDecimal.valueOf(7360101.63),
+                1,
+                0
+        );
+
+
+        System.out.println("Transação 1: " + transacao1);
+        System.out.println("Transação 2: " + transacao2);
     }
 }
