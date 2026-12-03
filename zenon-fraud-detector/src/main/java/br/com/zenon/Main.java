@@ -56,5 +56,9 @@ public class Main {
 
         System.out.println(transactions2);
 
+        System.out.println("____________________Streams API____________________");
+
+        FraudAnalyzer.fraud(path, 5000);
+
     }
 }
