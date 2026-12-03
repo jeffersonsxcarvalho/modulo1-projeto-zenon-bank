@@ -1,0 +1,52 @@
+package br.com.zenon;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TransactionIngestor {
+    public static List<Transaction> transactions(File path, int quantidade) throws IOException {
+        List<Transaction> transactions = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String cabecalho = br.readLine();
+
+            if (cabecalho == null) {
+                return transactions;
+            }
+
+            String linha;
+            int cont = 0;
+            while ((linha = br.readLine()) != null && cont <= quantidade) {
+
+                if (linha.isBlank()) {
+                    continue;
+                }
+
+                String[] transacaoArray = linha.split(",");
+
+                transactions.add(new Transaction(
+                        Long.parseLong(transacaoArray[0]),
+                        Type.valueOf(transacaoArray[1]),
+                        new BigDecimal(transacaoArray[2]),
+                        transacaoArray[3],
+                        new BigDecimal(transacaoArray[4]),
+                        new BigDecimal(transacaoArray[5]),
+                        transacaoArray[6],
+                        new BigDecimal(transacaoArray[7]),
+                        new BigDecimal(transacaoArray[8]),
+                        Integer.parseInt(transacaoArray[9]),
+                        Integer.parseInt(transacaoArray[10])
+                ));
+                cont++;
+            }
+
+        }
+
+        return transactions;
+    }
+}

@@ -15,4 +15,20 @@ public record Transaction(
         int isFraud,
         int isFlaggedFraud
 ) {
+    @Override
+    public String toString() {
+        return "\nTransaction[" +
+                "step=" + step +
+                ", type=" + type +
+                ", amount=" + amount +
+                ", nameOrig='" + nameOrig + '\'' +
+                ", oldBalanceOrg=" + oldBalanceOrg +
+                ", newBalanceOrig=" + newBalanceOrig +
+                ", nameDest='" + nameDest + '\'' +
+                ", oldBalanceDest=" + oldBalanceDest +
+                ", newBalanceDest=" + newBalanceDest +
+                ", isFraud=" + isFraud +
+                ", isFlaggedFraud=" + isFlaggedFraud +
+                ']';
+    }
 }

@@ -1,11 +1,13 @@
 package br.com.zenon;
 
+
+import java.io.File;
 import java.math.BigDecimal;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.List;
+
 public class Main {
-    static void main() {
+    static void main() throws Exception {
         Transaction transacao1 = new Transaction(
                 1,
                 Type.PAYMENT,
@@ -37,5 +39,14 @@ public class Main {
 
         System.out.println("Transação 1: " + transacao1);
         System.out.println("Transação 2: " + transacao2);
+
+        System.out.println("____________________Leitura de Transações____________________");
+
+        File path = new File("C:\\Users\\Micro\\OneDrive\\Documentos\\Cursos\\programacao\\Java\\unipds\\modulo1-projeto-zenon-bank\\data\\PS_20174392719_1491204439457_log.csv");
+
+        List<Transaction> transactions = TransactionIngestor.transactions(path, 10);
+
+        System.out.println(transactions);
+
     }
 }
