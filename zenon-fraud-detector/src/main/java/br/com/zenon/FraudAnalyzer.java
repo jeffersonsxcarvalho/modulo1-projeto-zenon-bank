@@ -12,7 +12,7 @@ public class FraudAnalyzer {
     public static void fraud(File path, int quantidade) throws IOException {
 
         List<Transaction> transactions =
-                TransactionIngestor.transactions(path, quantidade);
+                TransactionIngestor.transactionsList(path, quantidade);
 
         List<Transaction> fraudTransactions = transactions
                 .stream().filter(transaction -> transaction.isFraud() == 1).toList();

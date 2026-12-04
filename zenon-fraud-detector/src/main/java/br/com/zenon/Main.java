@@ -44,7 +44,7 @@ public class Main {
 
         File path = new File("C:\\Users\\Micro\\OneDrive\\Documentos\\Cursos\\programacao\\Java\\unipds\\modulo1-projeto-zenon-bank\\data\\PS_20174392719_1491204439457_log.csv");
 
-        List<Transaction> transactions = TransactionIngestor.transactions(path, 10);
+        List<Transaction> transactions = TransactionIngestor.transactionsList(path, 10);
 
         System.out.println(transactions);
 
@@ -52,7 +52,7 @@ public class Main {
 
         File path2 = new File("C:\\Users\\Micro\\OneDrive\\Documentos\\Cursos\\programacao\\Java\\unipds\\modulo1-projeto-zenon-bank\\data\\paysim_with_bad_data.csv");
 
-        List<Transaction> transactions2 = TransactionIngestor.transactions(path2, 20);
+        List<Transaction> transactions2 = TransactionIngestor.transactionsList(path2, 20);
 
         System.out.println(transactions2);
 
@@ -60,5 +60,21 @@ public class Main {
 
         FraudAnalyzer.fraud(path, 50000);
 
+
+        System.out.println("____________________Streams API - Repository____________________");
+
+        System.out.println("teste também de benchmark entre map e list");
+
+        System.out.println("COM LIST");
+
+        TransactionListRepository.findTransactionByNameOrig(path, "C12345");
+        TransactionListRepository.findTransactionByNameOrig(path, "C1231006815");
+        TransactionListRepository.findTransactionByNameOrig(path, "C1868032458");
+
+        System.out.println("COM MAP");
+
+        TransactionMapRepository.findTransactionByNameOrig(path, "C12345");
+        TransactionMapRepository.findTransactionByNameOrig(path, "C1231006815");
+        TransactionMapRepository.findTransactionByNameOrig(path, "C1868032458");
     }
 }
