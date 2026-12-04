@@ -58,7 +58,7 @@ public class Main {
 
         System.out.println("____________________Streams API____________________");
 
-        FraudAnalyzer.fraud(path, 5000);
+        FraudAnalyzer.fraud(path, 50000);
 
     }
 }
