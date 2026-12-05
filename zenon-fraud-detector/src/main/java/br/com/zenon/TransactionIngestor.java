@@ -105,4 +105,47 @@ public class TransactionIngestor {
 
         return transactions;
     }
+
+    public static List<Transaction> transactionsListNoLimit(File path) throws IOException {
+        List<Transaction> transactions = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String cabecalho = br.readLine();
+
+            if (cabecalho == null) {
+                return transactions;
+            }
+
+            String linha;
+            while ((linha = br.readLine()) != null) {
+
+                if (linha.isBlank()) {
+                    continue;
+                }
+
+                String[] transacaoArray = linha.split(",");
+
+                try{
+                    transactions.add(new Transaction(
+                            Long.parseLong(transacaoArray[0]),
+                            Type.valueOf(transacaoArray[1]),
+                            new BigDecimal(transacaoArray[2]),
+                            transacaoArray[3],
+                            new BigDecimal(transacaoArray[4]),
+                            new BigDecimal(transacaoArray[5]),
+                            transacaoArray[6],
+                            new BigDecimal(transacaoArray[7]),
+                            new BigDecimal(transacaoArray[8]),
+                            Integer.parseInt(transacaoArray[9]),
+                            Integer.parseInt(transacaoArray[10])
+                    ));
+                } catch (RuntimeException e) {
+                    System.out.println("Erro: " + linha + "| " + e);
+                }
+            }
+
+        }
+
+        return transactions;
+    }
 }

@@ -6,6 +6,8 @@ import java.math.BigDecimal;
 
 import java.util.List;
 
+import static java.math.BigDecimal.ZERO;
+
 public class Main {
     static void main() throws Exception {
         Transaction transacao1 = new Transaction(
@@ -16,8 +18,8 @@ public class Main {
                 BigDecimal.valueOf(170136.0),
                 BigDecimal.valueOf(160296.36),
                 "M1979787155",
-                BigDecimal.ZERO,
-                BigDecimal.ZERO,
+                ZERO,
+                ZERO,
                 0,
                 0
         );
@@ -28,7 +30,7 @@ public class Main {
                 BigDecimal.valueOf(850002.52),
                 "C1280323807",
                 BigDecimal.valueOf(850002.52),
-                BigDecimal.ZERO,
+                ZERO,
                 "C873221189",
                 BigDecimal.valueOf(6510099.11),
                 BigDecimal.valueOf(7360101.63),
@@ -76,5 +78,11 @@ public class Main {
         TransactionMapRepository.findTransactionByNameOrig(path, "C12345");
         TransactionMapRepository.findTransactionByNameOrig(path, "C1231006815");
         TransactionMapRepository.findTransactionByNameOrig(path, "C1868032458");
+
+        System.out.println("Sem limite");
+
+        TransactionIngestor.transactionsListNoLimit(path);
+
+
     }
 }
